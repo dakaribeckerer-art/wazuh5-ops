@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --python 3.12
+      - run: uv run ruff check src tests demo
+      - run: uv run mypy src
+      - run: uv run pytest -v
+      - run: uv build
+      - name: Verify built wheel installs and runs cleanly
+        run: |
+          python -m venv /tmp/wheel-smoke
+          /tmp/wheel-smoke/bin/pip install dist/*.whl
+          /tmp/wheel-smoke/bin/w5-ops version
+          /tmp/wheel-smoke/bin/w5-ops --help
