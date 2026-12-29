@@ -9,7 +9,7 @@ description = "Local-first Wazuh 4.x to 5.0 migration toolkit: <45KB decoder aut
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
-authors = [{ name = "Wazuh5-Ops Contributors" }]
+authors = [{ name = "Parr Shannon", email = "229112253+dakaribeckerer-art@users.noreply.github.com" }]
 keywords = ["wazuh", "wazuh5", "siem", "sigma", "soc", "cisa-kev", "epss", "migration"]
 dependencies = [
     "cryptography>=42.0.0",
